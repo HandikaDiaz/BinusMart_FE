@@ -55,13 +55,20 @@ export default function ProductDetailView() {
     const { user } = useAuth();
     const { id } = useParams<{ id: string }>();
     const { createCartAsync } = useCreateCart();
-    const { data: productData } = useGetProductDetails(id!);
+    const { data: productData, isLoading } = useGetProductDetails(id!);
     const navigate = useNavigate();
     const [selectedImage, setSelectedImage] = useState(0);
     const [quantity, setQuantity] = useState(1);
     const [selectedVariantName, setSelectedVariantName] = useState<string>('');
     const [isInWishlist, setIsInWishlist] = useState(false);
 
+    if (isLoading) {
+        return (
+            <div className="flex justify-center py-12">
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+            </div>
+        );
+    };
     const primaryVariant = productData?.variants.find(v => v.isPrimary) || productData?.variants[0];
 
     const getSelectedVariant = () => {

@@ -76,7 +76,7 @@ export default function ProductFormTabs({
                 <TabsTrigger value="basic">Basic</TabsTrigger>
                 <TabsTrigger value="pricing">Pricing</TabsTrigger>
                 <TabsTrigger value="variants">Variants</TabsTrigger>
-                <TabsTrigger value="specs">Specs</TabsTrigger>
+                <TabsTrigger value="specs">Specifications</TabsTrigger>
             </TabsList>
 
             <TabsContent value="basic" className="space-y-6">

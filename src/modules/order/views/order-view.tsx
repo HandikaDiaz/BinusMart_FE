@@ -9,7 +9,6 @@ import useOrders from '../hooks/useOrder';
 
 export default function OrdersView() {
     const { data: orders } = useCarts();
-    console.log(orders);
     const {
         searchQuery,
         statusFilter,

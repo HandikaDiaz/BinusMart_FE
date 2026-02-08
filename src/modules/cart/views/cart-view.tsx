@@ -60,7 +60,13 @@ export default function CartView() {
         return () => debouncedCart.cancelAll();
     }, [debouncedCart]);
 
-    if (isLoading) return <div>Loading...</div>;
+    if (isLoading) {
+        return (
+            <div className="flex justify-center py-12">
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+            </div>
+        );
+    };
 
     if (optimisticCart.length === 0) {
         return <CartEmptyState />;

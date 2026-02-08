@@ -15,7 +15,7 @@ interface AllProductProps {
     setSortBy: (value: string) => void;
     sortOptions: { value: string; label: string }[];
     categories: { label: string; value: string }[];
-    searchQuery: string; // Tambah prop ini
+    searchQuery: string;
 }
 
 export default function AllProduct({
@@ -27,29 +27,23 @@ export default function AllProduct({
     setSortBy,
     sortOptions,
     categories,
-    searchQuery, // Terima prop searchQuery
+    searchQuery,
 }: AllProductProps) {
-    // Handler untuk clear search
     const handleClearSearch = () => {
         setSearchQuery('');
     };
 
-    // Handler untuk clear semua filter
     const handleClearAllFilters = () => {
         setSelectedCategory('ALL');
         setSearchQuery('');
         setSortBy('featured');
     };
 
-    // Cek apakah ada filter aktif
     const hasActiveFilters = selectedCategory !== 'ALL' || searchQuery.trim() !== '' || sortBy !== 'featured';
-    console.log(searchQuery);
-
 
     return (
         <Card className="border-none shadow-none">
             <CardHeader className="space-y-4">
-                {/* Header dengan title dan active filters */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="flex flex-col">
                         <CardTitle className="text-2xl font-bold">
@@ -61,14 +55,12 @@ export default function AllProduct({
                                 {filteredProducts.length} product{filteredProducts.length !== 1 ? 's' : ''} found
                             </span>
 
-                            {/* Tampilkan search query jika ada */}
                             {searchQuery && (
                                 <Badge variant="secondary" className="text-xs">
                                     Search: "{searchQuery}"
                                 </Badge>
                             )}
 
-                            {/* Tampilkan category jika bukan ALL */}
                             {selectedCategory !== 'ALL' && (
                                 <Badge variant="outline" className="text-xs">
                                     {categories.find(c => c.value === selectedCategory)?.label}
@@ -78,7 +70,6 @@ export default function AllProduct({
                     </div>
 
                     <div className="flex items-center gap-2">
-                        {/* Clear All Filters button */}
                         {hasActiveFilters && (
                             <Button
                                 variant="ghost"
@@ -118,12 +109,10 @@ export default function AllProduct({
                     </div>
                 </div>
 
-                {/* Active Filters Summary */}
                 {hasActiveFilters && (
                     <div className="flex flex-wrap items-center gap-2 pt-2 border-t">
                         <span className="text-sm text-gray-500 mr-2">Active filters:</span>
 
-                        {/* Search filter badge */}
                         {searchQuery && (
                             <Badge
                                 variant="secondary"
@@ -142,7 +131,6 @@ export default function AllProduct({
                             </Badge>
                         )}
 
-                        {/* Category filter badge */}
                         {selectedCategory !== 'ALL' && (
                             <Badge
                                 variant="outline"
@@ -163,7 +151,6 @@ export default function AllProduct({
                             </Badge>
                         )}
 
-                        {/* Sort filter badge */}
                         {sortBy !== 'featured' && (
                             <Badge
                                 variant="outline"
@@ -190,7 +177,6 @@ export default function AllProduct({
             <CardContent>
                 {filteredProducts.length > 0 ? (
                     <>
-                        {/* Product Grid */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                             {filteredProducts.map((product) => (
                                 <ProductCard
@@ -200,7 +186,6 @@ export default function AllProduct({
                             ))}
                         </div>
 
-                        {/* Pagination atau Load More bisa ditambahkan di sini */}
                         {filteredProducts.length >= 12 && (
                             <div className="mt-8 text-center">
                                 <Button variant="outline" className="px-8">
@@ -253,7 +238,6 @@ export default function AllProduct({
                             </Button>
                         </div>
 
-                        {/* Suggestions jika search tidak menghasilkan */}
                         {searchQuery && filteredProducts.length === 0 && (
                             <div className="mt-8 pt-6 border-t">
                                 <h4 className="text-sm font-medium mb-3">Search Suggestions:</h4>
