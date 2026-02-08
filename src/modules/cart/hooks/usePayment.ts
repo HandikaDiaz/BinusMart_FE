@@ -1,8 +1,8 @@
 import api from "@/api/axios";
-import { toast } from "react-toastify";
+import { useQueryClient } from "@tanstack/react-query";
 import Cookies from "js-cookie";
 import { useNavigate } from "react-router-dom";
-import { useQueryClient } from "@tanstack/react-query";
+import { toast } from "react-toastify";
 
 export interface CartItemDTO {
     totalAmount: number;
@@ -65,7 +65,7 @@ export function usePayment() {
 
             if (resPayment.data.data.token) {
                 window.snap.pay(resPayment.data.data.token, {
-                    onSuccess: async function (result: any) {
+                    onSuccess: async function () {
                         const updatePromises = data.cart.map(item =>
                             api.put(`/cart/update-status/${item.id}`, {
                                 status: 'PROCESSING'
