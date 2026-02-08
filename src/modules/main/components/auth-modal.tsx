@@ -13,7 +13,7 @@ import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuthLogin } from '@/hooks/use-login';
 import { useAuthRegister } from '@/hooks/use-register';
-import { Eye, EyeOff, Lock, Mail, User } from 'lucide-react';
+import { AlertCircle, Eye, EyeOff, Lock, Mail, User } from 'lucide-react';
 import { useState } from 'react';
 
 interface AuthModalProps {
@@ -25,8 +25,8 @@ export default function AuthModal({
     trigger,
     defaultTab = 'login'
 }: AuthModalProps) {
-    const { submit: submitLogin, register: registerLogin, isSubmitting: isSubmittingLogin } = useAuthLogin();
-    const { submit: submitRegister, register: registerRegister, isSubmitting: isSubmittingRegister } = useAuthRegister();
+    const { submit: submitLogin, register: registerLogin, isSubmitting: isSubmittingLogin, errors: errorsLogin } = useAuthLogin();
+    const { submit: submitRegister, register: registerRegister, isSubmitting: isSubmittingRegister, errors: errorRegister } = useAuthRegister();
     const [open, setOpen] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
 
@@ -70,6 +70,12 @@ export default function AuthModal({
                                         required
                                     />
                                 </div>
+                                {errorsLogin?.username && (
+                                    <div className="flex items-center gap-1 text-sm text-red-600 mt-1">
+                                        <AlertCircle className="h-3 w-3" />
+                                        <span>{errorsLogin.username.message}</span>
+                                    </div>
+                                )}
                             </div>
 
                             <div className="space-y-2">
@@ -98,6 +104,12 @@ export default function AuthModal({
                                         )}
                                     </Button>
                                 </div>
+                                {errorsLogin?.password && (
+                                    <div className="flex items-center gap-1 text-sm text-red-600 mt-1">
+                                        <AlertCircle className="h-3 w-3" />
+                                        <span>{errorsLogin.password.message}</span>
+                                    </div>
+                                )}
                             </div>
 
                             <div className="flex items-center justify-between">
@@ -150,6 +162,12 @@ export default function AuthModal({
                                         required
                                     />
                                 </div>
+                                {errorRegister?.fullname && (
+                                    <div className="flex items-center gap-1 text-sm text-red-600 mt-1">
+                                        <AlertCircle className="h-3 w-3" />
+                                        <span>{errorRegister.fullname.message}</span>
+                                    </div>
+                                )}
                             </div>
 
                             <div className="space-y-2">
@@ -165,6 +183,12 @@ export default function AuthModal({
                                         required
                                     />
                                 </div>
+                                {errorRegister?.email && (
+                                    <div className="flex items-center gap-1 text-sm text-red-600 mt-1">
+                                        <AlertCircle className="h-3 w-3" />
+                                        <span>{errorRegister.email.message}</span>
+                                    </div>
+                                )}
                             </div>
 
                             <div className="space-y-2">
@@ -193,6 +217,12 @@ export default function AuthModal({
                                         )}
                                     </Button>
                                 </div>
+                                {errorRegister?.password && (
+                                    <div className="flex items-center gap-1 text-sm text-red-600 mt-1">
+                                        <AlertCircle className="h-3 w-3" />
+                                        <span>{errorRegister.password.message}</span>
+                                    </div>
+                                )}
                             </div>
 
                             <div className="flex items-center space-x-2">
@@ -222,7 +252,7 @@ export default function AuthModal({
                                         <div className="flex items-center">
                                             <span>Creating Account</span>
                                             <div className="flex ml-1 space-x-1">
-                                                <span className="animate-bounce">.</span>   
+                                                <span className="animate-bounce">.</span>
                                                 <span className="animate-bounce" style={{ animationDelay: '0.1s' }}>.</span>
                                                 <span className="animate-bounce" style={{ animationDelay: '0.2s' }}>.</span>
                                             </div>

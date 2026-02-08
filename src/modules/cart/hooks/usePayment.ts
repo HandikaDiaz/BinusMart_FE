@@ -1,6 +1,8 @@
 import api from "@/api/axios";
 import { toast } from "react-toastify";
 import Cookies from "js-cookie";
+import { useNavigate } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
 
 export interface CartItemDTO {
     totalAmount: number;
@@ -9,12 +11,16 @@ export interface CartItemDTO {
         name: string;
         price: number;
         quantity: number;
+        variantsId: string;
     }[];
 };
 
 let snapScriptLoaded = false;
 
 export function usePayment() {
+    const navigate = useNavigate();
+    const queryClient = useQueryClient();
+
     const loadSnapScript = (): Promise<void> => {
         return new Promise((resolve, reject) => {
             if (snapScriptLoaded && window.snap) {
@@ -69,8 +75,23 @@ export function usePayment() {
                                 }
                             })
                         );
+                        const reduceQuantity = data.cart.map(item =>
+                            api.put('/payment/reduce-stock', {
+                                variantId: item.variantsId,
+                                quantity: item.quantity
+                            }, {
+                                headers: {
+                                    Authorization: `Bearer ${Cookies.get("token")}`
+                                }
+                            })
+                        )
                         await Promise.all(updatePromises);
-                        console.log('Payment success:', result);
+                        await Promise.all(reduceQuantity);
+                        queryClient.invalidateQueries({ queryKey: ['carts'] });
+                        queryClient.invalidateQueries({ queryKey: ['product'] });
+                        queryClient.invalidateQueries({ queryKey: ['products'] });
+                        queryClient.invalidateQueries({ queryKey: ['myProduct'] });
+                        navigate('/orders');
                         toast.success('Payment successful!');
                     },
                     onPending: function (result: any) {

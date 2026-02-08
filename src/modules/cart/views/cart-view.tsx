@@ -106,7 +106,6 @@ export default function CartView() {
                         total={total}
                         selectedCount={selectedCount}
                         selectedItems={selectedItems}
-                        isCheckingOut={isCheckingOut}
                         onCheckout={handleCheckout}
                     />
                 </div>

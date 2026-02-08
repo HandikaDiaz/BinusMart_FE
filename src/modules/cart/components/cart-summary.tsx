@@ -6,6 +6,7 @@ import { Lock, RefreshCw, Truck } from 'lucide-react';
 import { usePayment, type CartItemDTO } from '../hooks/usePayment';
 import { toast } from 'sonner';
 import type { Cart } from '@/constants/type';
+import { useState } from 'react';
 
 interface CartSummaryProps {
     cart: Cart[]
@@ -15,7 +16,6 @@ interface CartSummaryProps {
     tax: number;
     selectedCount: number;
     selectedItems: string[];
-    isCheckingOut: boolean;
     onCheckout?: () => void;
 };
 
@@ -27,9 +27,9 @@ export default function CartSummary({
     tax,
     selectedCount,
     selectedItems,
-    isCheckingOut
 }: CartSummaryProps) {
     const { handlePay } = usePayment();
+    const [processingPayment, setProcessingPayment] = useState(false);
 
     const handleCheckout = async () => {
         if (selectedCount === 0) {
@@ -46,6 +46,7 @@ export default function CartSummary({
             name: item.variant.variantName,
             price: item.variant.price,
             quantity: item.quantity,
+            variantsId: item.variantsId
         }));
 
         const calculatedTotal = cartForPayment.reduce((sum, item) =>
@@ -58,6 +59,8 @@ export default function CartSummary({
             return;
         }
 
+        setProcessingPayment(true);
+
         try {
             const paymentData: CartItemDTO = {
                 totalAmount: total,
@@ -67,6 +70,8 @@ export default function CartSummary({
             await handlePay(paymentData);
         } catch (error) {
             console.error('Payment failed:', error);
+        } finally {
+            setProcessingPayment(false);
         }
     };
 
@@ -127,12 +132,12 @@ export default function CartSummary({
                 <Button
                     className="w-full h-12 text-lg"
                     onClick={handleClick}
-                    disabled={selectedCount === 0 || isCheckingOut}
+                    disabled={selectedCount === 0 || processingPayment}
                 >
-                    {isCheckingOut ? (
+                    {processingPayment ? (
                         <>
                             <RefreshCw className="h-5 w-5 animate-spin mr-2" />
-                            Processing...
+                            Processing
                         </>
                     ) : (
                         <>
